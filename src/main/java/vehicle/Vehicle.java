@@ -11,23 +11,35 @@ public class Vehicle {
     }
 
     // this is not a car's responsibility.
-    public void reFuel(){
-        remainingFuel = maxFuel;
-    }
+//    // 연료 리필
+//    public void reFuel() {
+//        remainingFuel = maxFuel;
+//    }
 
+    // 연료 max량 확인
     public int getMaxFuel() {
         return maxFuel;
     }
 
+    // 남은 연료 확인
     public int getRemainingFuel() {
         return remainingFuel;
     }
 
+    // 연료 채우기
     public void setRemainingFuel(final int remainingFuel) {
         this.remainingFuel = remainingFuel;
     }
 
-    public void accelerate() {
+    // 가속
+    public void accelerate(){
         remainingFuel--;
+    }
+}
+
+class Station {
+    // 연료 리필
+    public void reFuel(Vehicle vehicle) {
+        vehicle.setRemainingFuel(vehicle.getMaxFuel());
     }
 }
